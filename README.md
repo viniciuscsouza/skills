@@ -55,7 +55,7 @@ Sem o CLI, copie a pasta para o diretório de skills do agente:
 
 #### `byom-styles-art`
 
-- **O que faz.** Monta o prompt de estilo a partir do catálogo de 70+ estilos de arte (meio, material, estilo fotográfico, luz, cor e paleta): escolhe o termo certo, combina no máximo três eixos, evita combinação que briga e itera trocando um eixo por rodada. Entrega o prompt pronto para a `byom-image` gerar.
+- **O que faz.** Monta o prompt de estilo a partir de um catálogo de 125 estilos de arte (meio, material, fotografia, luz, cor, movimento e época, técnica digital, animação, além de 20 artistas e designers): escolhe o termo certo, combina no máximo três eixos, evita combinação que briga e itera trocando um eixo por rodada. Entrega o prompt pronto para a `byom-image` gerar.
 - **Quando usar.** Pedido de imagem com estilo nomeado ("aquarela", "óleo", "risograph", "bokeh", "golden hour"), pedido de variações de estilo da mesma imagem, ou pergunta sobre quais estilos existem.
 - **Instalar.** `npx skills add viniciuscsouza/skills -s byom-styles-art -a <agente>`
 

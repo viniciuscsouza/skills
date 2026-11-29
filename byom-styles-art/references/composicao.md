@@ -68,7 +68,31 @@ Estilo: meio + paleta neutra, para a textura aparecer.
 a [object] icon, stencil, two colors, flat, centered, plain background
 ```
 
-Estilo: meio chapado. Peça fundo liso: ícone com cena atrás não recorta.
+Estilo: meio chapado. Peça fundo liso: ícone com cena atrás não recorta. A versão digital direta: `a [object] icon, flat design, vector art, two colors`.
+
+### Cara de época
+
+```
+a [subject], [movement], [year or place], [photography or lighting term], [palette]
+```
+
+Exemplo: `a woman in a long coat, art nouveau poster, 1900, Paris, muted earth tones`. O ano ancora o figurino e o enquadramento junto com a estética.
+
+### Referência de artista
+
+```
+a [subject], in the style of [artist], [lighting term], [palette]
+```
+
+Um artista só, e no fim da frase. `in the style of Gustav Klimt, gold leaf ornament` funciona; dois nomes na mesma frase produzem uma média de traços. Se o artista for vivo, descreva o traço em vez do nome.
+
+### Jogo, pixel e 3D
+
+```
+a [object] as a [game asset / isometric room / low poly prop], [lighting], [palette]
+```
+
+`pixel art` pede resolução pequena: peça `32x32 sprite style` no prompt e resolução baixa ao gerar. `isometric` e `low poly` funcionam melhor com sujeito simples, sem detalhe fino.
 
 ### Arquitetura e interior
 
@@ -104,6 +128,12 @@ Cada variação é uma geração separada, uma por vez.
 | `extreme close-up` + `wide shot` | enquadramentos que se cancelam |
 | `stencil` + `bokeh` | um pede chapado, o outro pede profundidade de campo |
 | `made of X` + `made of Y` | material duplo: o sujeito perde a forma |
+| dois movimentos (`baroque` + `cyberpunk`) | a média vira genérico sem época |
+| dois artistas na mesma frase | traços diferentes se anulam |
+| `pixel art` + `watercolor` (ou qualquer meio tradicional) | acabamento digital contra acabamento manual |
+| `low poly` + `extreme close-up` | o polígono precisa de plano largo para ler |
+| `flat design` + `volumetric lighting` | sem sombra e com feixe de luz não coexistem |
+| `manga black and white` + `vibrant` | a paleta cancelada pede cor que o traço não tem |
 
 Se o humano pedir a mistura de propósito, avise em uma linha o que costuma acontecer e faça: às vezes o acidente é o resultado.
 
