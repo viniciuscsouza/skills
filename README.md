@@ -20,7 +20,7 @@ Sem o CLI, copie a pasta para o diretório de skills do agente:
 
 | Agente | Onde a pasta vai |
 |---|---|
-| Hermes | `.agents/skills/<nome>/` no projeto, ou `$HERMES_HOME/skills/<nome>/` no perfil |
+| Hermes | `.hermes/skills/<nome>/` (o que o `skills` CLI cria com `-a hermes-agent`) ou `.agents/skills/<nome>/`; no perfil, `$HERMES_HOME/skills/<nome>/` |
 | OpenCode | `.agents/skills/<nome>/`, `.claude/skills/<nome>/` ou `~/.config/opencode/skills/<nome>/` |
 | Claude Code | `.claude/skills/<nome>/` |
 | Codex | `~/.codex/skills/<nome>/` |
