@@ -49,8 +49,8 @@ Sem o CLI, copie a pasta para o diretório de skills do agente:
 
 #### `byom-image`
 
-- **O que faz.** Ensina o contrato do endpoint de imagens do byom (`POST /v1/images/generations` no `sd-server` atrás do proxy local): campos aceitos, resolução, passos, guidance, formato da resposta em base64 e erros por status. Pergunta resolução e parâmetros antes de chamar, executa a geração e entrega o PNG com caminho e tempo.
-- **Quando usar.** Pedido de "gere uma imagem" ou "crie uma ilustração" apontando para o endpoint do byom, numa sessão com runtime `image` ativa. Não serve para chat, edição de imagem nem lote.
+- **O que faz.** Ensina o contrato dos dois endpoints de imagem do byom no `sd-server` atrás do proxy local: `POST /v1/images/generations` (JSON) e `POST /v1/images/edits` (multipart, com imagem de referência e máscara opcional). Cobre campos aceitos, resolução, passos, guidance, o bloco de parâmetros do motor, resposta em base64 e erro por status. Pergunta resolução e parâmetros antes de chamar, executa e entrega o arquivo com caminho e tempo.
+- **Quando usar.** Pedido de "gere uma imagem" apontando para o endpoint do byom, ou de editar uma imagem existente ("troque o fundo dessa foto", "deixe de noite"), numa sessão com runtime `image` ativa. Não serve para chat nem para geração em lote.
 - **Instalar.** `npx skills add viniciuscsouza/skills -s byom-image -a <agente>`
 
 #### `byom-styles-art`
