@@ -2,7 +2,7 @@
 
 Repositório pessoal de agent skills: uma pasta por skill, na raiz, com um `SKILL.md` dentro. Cada skill é auto-contida e pode ser instalada sozinha em Hermes, OpenCode, Claude Code, Codex, Cursor ou qualquer alvo que o `skills` CLI conheça.
 
-**2 skills** em 2 categorias — pesquisa e análise, design e frontend.
+**3 skills** em 3 categorias — pesquisa e análise, design e frontend, mídia e geração.
 
 ---
 
@@ -44,6 +44,14 @@ Sem o CLI, copie a pasta para o diretório de skills do agente:
 - **O que faz.** Projeta e constrói sites e apps web com direção visual declarada: paleta, tipografia, proporção, imagem e movimento servindo a página, navegação em uma linha, hierarquia de três tamanhos de corpo, e verificação visual do resultado renderizado em desktop e em `390x844` antes de considerar pronto.
 - **Quando usar.** Criar ou redesenhar interface web, landing page, portfólio, app de uma tela; quando o visual precisa ter ponto de vista e não pode sair como template. Também serve para auditar uma página existente atrás de colisão de texto, overflow e tipografia fraca.
 - **Instalar.** `npx skills add viniciuscsouza/skills -s gemini-frontend-design -a <agente>`
+
+### Mídia e geração
+
+#### `byom-image`
+
+- **O que faz.** Ensina o contrato do endpoint de imagens do byom (`POST /v1/images/generations` no `sd-server` atrás do proxy local): campos aceitos, resolução, passos, guidance, formato da resposta em base64 e erros por status. Pergunta resolução e parâmetros antes de chamar, executa a geração e entrega o PNG com caminho e tempo.
+- **Quando usar.** Pedido de "gere uma imagem" ou "crie uma ilustração" apontando para o endpoint do byom, numa sessão com runtime `image` ativa. Não serve para chat, edição de imagem nem lote.
+- **Instalar.** `npx skills add viniciuscsouza/skills -s byom-image -a <agente>`
 
 ---
 
