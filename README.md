@@ -1,44 +1,87 @@
 # Skills
 
-Repositório pessoal de agent skills.
+Repositório pessoal de agent skills: uma pasta por skill, na raiz, com um `SKILL.md` dentro. Cada skill é auto-contida e pode ser instalada sozinha em Hermes, OpenCode, Claude Code, Codex, Cursor ou qualquer alvo que o `skills` CLI conheça.
 
-**Estado atual: vazio.** A suíte antiga (fluxo SDD orquestrado) foi removida em 29/11/2026 e continua acessível pelo histórico do git. As skills novas entram a pedido, uma de cada vez.
+**2 skills** em 2 categorias — pesquisa e análise, design e frontend.
 
-## Como uma skill entra aqui
-
-Uma pasta por skill na raiz do repositório, com `SKILL.md` dentro:
-
-```
-<nome-da-skill>/
-├── SKILL.md            obrigatório: frontmatter + corpo
-├── references/         opcional: detalhe que não cabe no SKILL.md
-├── assets/             opcional: arquivos de apoio
-└── scripts/            opcional: código executável
-```
-
-O `SKILL.md` abre com frontmatter YAML:
-
-```yaml
 ---
-name: nome-da-skill          # igual ao nome da pasta, minúsculo, hífens simples
-description: "Use when ..."  # o gatilho pelo qual o agente escolhe a skill
-license: MIT
----
+
+## Instalar
+
+```sh
+npx skills add viniciuscsouza/skills -s <nome-da-skill> -a <agente>
 ```
 
-Regras que o repositório segue:
+- `<nome-da-skill>`: o nome da pasta, igual ao `name` do frontmatter. Está no bloco de cada skill abaixo.
+- `<agente>`: `hermes-agent`, `opencode`, `claude-code`, `codex`, `cursor`, `gemini-cli`, `github-copilot` ou `universal`.
+- Sem `-a`, o `skills` instala no agente que ele detectar. Com `-g`, instala global em vez de no projeto.
 
-- `name` é igual ao nome da pasta. É por ele que o agente carrega a skill.
-- `description` é a única coisa que o agente lê antes de decidir carregar a skill. Diz quando usar, não o que ela contém.
-- Caminhos dentro da skill são relativos à pasta dela. Uma skill não lê arquivo de outra.
-- Nada de segredo, token ou caminho de máquina dentro de uma skill.
+Sem o CLI, copie a pasta para o diretório de skills do agente:
 
-## Como as skills são carregadas
+| Agente | Onde a pasta vai |
+|---|---|
+| Hermes | `.agents/skills/<nome>/` no projeto, ou `$HERMES_HOME/skills/<nome>/` no perfil |
+| OpenCode | `.agents/skills/<nome>/`, `.claude/skills/<nome>/` ou `~/.config/opencode/skills/<nome>/` |
+| Claude Code | `.claude/skills/<nome>/` |
+| Codex | `~/.codex/skills/<nome>/` |
 
-- **Hermes**: `.agents/skills/<nome>/SKILL.md` no projeto, ou `$HERMES_HOME/skills/` no perfil. Skills de projeto pedem `hermes skills trust` uma vez por repositório.
-- **OpenCode**: lê `.agents/skills/`, `.claude/skills/` e `~/.config/opencode/skills/` sem configuração.
-- **Instalação avulsa**: `npx skills add <owner>/<repo>` copia as pastas daqui.
+---
 
-## Licença
+## Catálogo
 
-MIT.
+### Pesquisa e análise
+
+#### `deep-research`
+
+- **O que faz.** Pesquisa profunda com vários subagentes em paralelo: decompõe o tema em sub-questões que não se sobrepõem, dispara um subagente por ângulo, verifica cada afirmação na fonte primária e sintetiza tudo em um relatório com citações clicáveis, resumo de duas frases e seção de pontos não resolvidos.
+- **Quando usar.** Levantamento amplo, comparação exaustiva, investigação por vários ângulos, relatório que precisa citar fonte. Não use para fato pontual, pergunta simples ou lookup de um número.
+- **Instalar.** `npx skills add viniciuscsouza/skills -s deep-research -a <agente>`
+
+### Design e frontend
+
+#### `gemini-frontend-design`
+
+- **O que faz.** Projeta e constrói sites e apps web com direção visual declarada: paleta, tipografia, proporção, imagem e movimento servindo a página, navegação em uma linha, hierarquia de três tamanhos de corpo, e verificação visual do resultado renderizado em desktop e em `390x844` antes de considerar pronto.
+- **Quando usar.** Criar ou redesenhar interface web, landing page, portfólio, app de uma tela; quando o visual precisa ter ponto de vista e não pode sair como template. Também serve para auditar uma página existente atrás de colisão de texto, overflow e tipografia fraca.
+- **Instalar.** `npx skills add viniciuscsouza/skills -s gemini-frontend-design -a <agente>`
+
+---
+
+## Adicionar uma skill
+
+Skill nova entra por pedido, uma de cada vez. O checklist:
+
+1. **Pasta na raiz**, com o nome da skill: minúsculas, hífens simples, igual ao `name` do frontmatter. Nada de pasta dentro de pasta para agrupar: categoria é assunto de README, não de diretório.
+2. **`SKILL.md`** com frontmatter mínimo:
+
+   ```yaml
+   ---
+   name: nome-da-skill
+   description: "Use quando ... <o gatilho, em uma frase>"
+   license: MIT
+   ---
+   ```
+
+3. **`description` é o gatilho**, não o sumário: é a única linha que o agente lê antes de decidir carregar a skill. Diga quando usar, com as palavras que o dono usaria. Uma frase, até ~300 caracteres.
+4. **Corpo curto e imperativo**: o que fazer, em passos, e o critério de pronto. O que for detalhe, exemplo longo, tabela de referência ou template vai para `references/`; código executável para `scripts/`; imagem, fonte ou dado de apoio para `assets/`.
+5. **Caminhos relativos à pasta da skill.** Uma skill não lê arquivo de outra.
+6. **Nada de segredo**, token, chave, caminho absoluto de máquina ou dado pessoal.
+7. **Atualize este README**: bloco da skill na categoria certa, com o que faz, quando usar e o comando. Categoria nova entra quando a primeira skill dela entra.
+8. **Skill de fora**: copie a pasta inteira sem editar, mantenha a licença de origem no frontmatter, e registre em [`CREDITS.md`](CREDITS.md) a origem, o commit, a licença e o que foi mudado (o padrão é nada).
+9. **Commit** com escopo: `feat(deep-research): adiciona skill de pesquisa multiagente`.
+
+### Tipos aceitos
+
+| Tipo | Estrutura | Quando |
+|---|---|---|
+| Arquivo único | `SKILL.md` | a skill cabe em uma página de instruções |
+| Com referências | `SKILL.md` + `references/*.md` | há checklist, template, rubrica ou tabela longa que só se lê quando a skill já está carregada |
+| Com scripts | `SKILL.md` + `scripts/*` | há passo determinístico que script faz melhor que prosa |
+| Com assets | `SKILL.md` + `assets/*` | fonte, imagem, dado de exemplo ou boilerplate |
+
+---
+
+## Licenças
+
+- Conteúdo deste repositório: MIT, veja [`LICENSE`](LICENSE).
+- Skill de terceiro mantém a licença de origem, declarada no frontmatter dela e em [`CREDITS.md`](CREDITS.md). Textos de licença de terceiros em [`LICENSES/`](LICENSES/).
