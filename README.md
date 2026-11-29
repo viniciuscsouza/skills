@@ -2,7 +2,7 @@
 
 Repositório pessoal de agent skills: uma pasta por skill, na raiz, com um `SKILL.md` dentro. Cada skill é auto-contida e pode ser instalada sozinha em Hermes, OpenCode, Claude Code, Codex, Cursor ou qualquer alvo que o `skills` CLI conheça.
 
-**3 skills** em 3 categorias — pesquisa e análise, design e frontend, mídia e geração.
+**4 skills** em 3 categorias — pesquisa e análise, design e frontend, mídia e geração.
 
 ---
 
@@ -52,6 +52,12 @@ Sem o CLI, copie a pasta para o diretório de skills do agente:
 - **O que faz.** Ensina o contrato do endpoint de imagens do byom (`POST /v1/images/generations` no `sd-server` atrás do proxy local): campos aceitos, resolução, passos, guidance, formato da resposta em base64 e erros por status. Pergunta resolução e parâmetros antes de chamar, executa a geração e entrega o PNG com caminho e tempo.
 - **Quando usar.** Pedido de "gere uma imagem" ou "crie uma ilustração" apontando para o endpoint do byom, numa sessão com runtime `image` ativa. Não serve para chat, edição de imagem nem lote.
 - **Instalar.** `npx skills add viniciuscsouza/skills -s byom-image -a <agente>`
+
+#### `byom-styles-art`
+
+- **O que faz.** Monta o prompt de estilo a partir do catálogo de 70+ estilos de arte (meio, material, estilo fotográfico, luz, cor e paleta): escolhe o termo certo, combina no máximo três eixos, evita combinação que briga e itera trocando um eixo por rodada. Entrega o prompt pronto para a `byom-image` gerar.
+- **Quando usar.** Pedido de imagem com estilo nomeado ("aquarela", "óleo", "risograph", "bokeh", "golden hour"), pedido de variações de estilo da mesma imagem, ou pergunta sobre quais estilos existem.
+- **Instalar.** `npx skills add viniciuscsouza/skills -s byom-styles-art -a <agente>`
 
 ---
 
