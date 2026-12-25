@@ -2,7 +2,7 @@
 
 Repositório pessoal de agent skills: uma pasta por skill, na raiz, com um `SKILL.md` dentro. Cada skill é auto-contida e pode ser instalada sozinha em Hermes, OpenCode, Claude Code, Codex, Cursor ou qualquer alvo que o `skills` CLI conheça.
 
-**4 skills** em 3 categorias — pesquisa e análise, design e frontend, mídia e geração.
+**6 skills** em 4 categorias — pesquisa e análise, design e frontend, mídia e geração, documentação e escrita.
 
 ---
 
@@ -58,6 +58,20 @@ Sem o CLI, copie a pasta para o diretório de skills do agente:
 - **O que faz.** Monta o prompt de estilo a partir de um catálogo de 125 estilos de arte (meio, material, fotografia, luz, cor, movimento e época, técnica digital, animação, além de 20 artistas e designers): escolhe o termo certo, combina no máximo três eixos, evita combinação que briga e itera trocando um eixo por rodada. Entrega o prompt pronto para a `byom-image` gerar.
 - **Quando usar.** Pedido de imagem com estilo nomeado ("aquarela", "óleo", "risograph", "bokeh", "golden hour"), pedido de variações de estilo da mesma imagem, ou pergunta sobre quais estilos existem.
 - **Instalar.** `npx skills add viniciuscsouza/skills -s byom-styles-art -a <agente>`
+
+### Documentação e escrita
+
+#### `technical-writing`
+
+- **O que faz.** Padrão de escrita técnica em camadas: estrutura Diátaxis (tutorial, how-to, reference, explanation), frases no estilo Google developer, regras de instrução do STE e sintaxe de Global English. Manda escolher o modo do documento antes de escrever, corta palavra que não trabalha e exige que símbolo, arquivo, flag e comando apareçam pelo nome real. Vale também para RFC, README, descrição de PR e mensagem de commit.
+- **Quando usar.** Ao escrever ou revisar documento técnico, README, RFC, descrição de PR ou mensagem de commit. Cita `unslop` como dependência obrigatória para todo documento que toca.
+- **Instalar.** `npx skills add viniciuscsouza/skills -s technical-writing -a <agente>`
+
+#### `unslop`
+
+- **O que faz.** Catálogo de padrões de texto de IA, com números de regra estáveis que as outras skills citam pelo número: vocabulário genérico, enchimento, hedge, travessão, negrito em nome próprio, conclusão vazia, frase que o leitor precisa reler.
+- **Quando usar.** Na revisão de qualquer texto recém-escrito, em especial o que passou por `technical-writing`.
+- **Instalar.** `npx skills add viniciuscsouza/skills -s unslop -a <agente>`
 
 ---
 
